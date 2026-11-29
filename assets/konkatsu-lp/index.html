@@ -1,3 +1,48 @@
+<title>準備中</title>
+<meta name="robots" content="noindex,nofollow">
+<!-- DRAFT: password gate — remove before public launch -->
+<style>
+#draft-gate{
+  position:fixed;inset:0;z-index:99999;
+  background:#06060f;display:flex;align-items:center;justify-content:center;
+  font-family:sans-serif;
+}
+#draft-gate-box{text-align:center;color:#f0ece4}
+#draft-gate-box p{font-size:13px;letter-spacing:0.2em;color:#9a9080;margin-bottom:20px}
+#draft-pw{
+  display:block;width:220px;margin:0 auto 14px;
+  padding:10px 16px;background:transparent;
+  border:1px solid rgba(200,168,75,0.4);color:#f0ece4;
+  font-size:14px;text-align:center;outline:none;
+}
+#draft-pw::placeholder{color:#555}
+#draft-err{font-size:12px;color:#c0624a;margin-top:8px;min-height:18px}
+</style>
+<div id="draft-gate">
+  <div id="draft-gate-box">
+    <p>DRAFT — 制作中</p>
+    <input id="draft-pw" type="password" placeholder="パスワードを入力" autocomplete="off">
+    <div id="draft-err"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var pw='shiki2024draft';
+  var el=document.getElementById('draft-pw');
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      if(el.value===pw){
+        document.getElementById('draft-gate').style.display='none';
+        document.body.style.overflow='';
+      } else {
+        document.getElementById('draft-err').textContent='パスワードが違います';
+        el.value='';
+      }
+    }
+  });
+  document.body.style.overflow='hidden';
+})();
+</script>
 <title>SHiKi 婚活サポート — 人生が変わる占い師</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
