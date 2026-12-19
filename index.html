@@ -42,9 +42,11 @@ body{background:linear-gradient(160deg,#080810 0%,#0D0D1A 50%,#060610 100%);min-
 .calc-preview{background:rgba(201,168,76,.04);border:0.5px solid rgba(201,168,76,.2);border-radius:8px;padding:.65rem .9rem;margin-top:.6rem;display:none;}
 .calc-preview.show{display:block;}
 .calc-title{font-size:.56rem;color:var(--gold-d);letter-spacing:.1em;margin-bottom:.4rem;}
-.calc-row{display:flex;gap:6px;flex-wrap:wrap;}
-.calc-tag{font-size:.6rem;padding:2px 9px;border:0.5px solid var(--gold-d);border-radius:20px;color:rgba(240,237,230,.75);}
-.calc-tag span{color:var(--gold);}
+.calc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.calc-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:6px 3px;border:0.5px solid var(--gold-d);border-radius:10px;text-align:center;line-height:1.3;}
+.calc-lbl{font-size:.5rem;color:rgba(240,237,230,.6);letter-spacing:.04em;}
+.calc-tag span{color:var(--gold);font-size:.66rem;word-break:keep-all;overflow-wrap:anywhere;}
+@media(max-width:340px){.calc-row{gap:4px;}.calc-tag span{font-size:.6rem;}}
 .gender-row{display:flex;gap:7px;}
 .gbtn{flex:1;padding:9px 4px;background:rgba(201,168,76,.05);border:0.5px solid var(--gold-d);border-radius:6px;color:var(--gold-d);font-size:.7rem;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:all .2s;text-align:center;}
 .gbtn.on{background:rgba(201,168,76,.18);border-color:var(--gold);color:var(--gold);}
@@ -93,6 +95,10 @@ body{background:linear-gradient(160deg,#080810 0%,#0D0D1A 50%,#060610 100%);min-
 .sw-val{font-size:.65rem;color:rgba(240,237,230,.8);line-height:1.6;}
 .gag-box{background:rgba(201,168,76,.06);border-left:2px solid var(--gold-d);padding:.55rem .8rem;border-radius:0 5px 5px 0;font-size:.67rem;line-height:1.75;color:rgba(240,237,230,.75);margin-bottom:.7rem;}
 .gag-lbl{font-size:.55rem;color:var(--gold);margin-bottom:2px;}
+.blood-box{background:rgba(201,168,76,.06);border-left:2px solid var(--gold-d);padding:.55rem .8rem;border-radius:0 5px 5px 0;font-size:.67rem;line-height:1.75;color:rgba(240,237,230,.75);margin-bottom:.7rem;}
+.blood-lbl{font-size:.55rem;color:var(--gold);margin-bottom:2px;}
+.calc-note{font-size:.52rem;color:var(--gold-d);line-height:1.6;margin-top:.45rem;}
+.bonus-note{text-wrap:balance;font-size:.52rem;color:var(--gold-d);line-height:1.7;text-align:center;margin:.5rem 0 1rem;}
 .cc-panel{background:rgba(201,168,76,.05);border:0.5px solid rgba(201,168,76,.2);border-radius:8px;padding:.75rem .9rem;display:flex;gap:.7rem;align-items:flex-start;}
 .cc-sd{width:54px;height:54px;object-fit:cover;object-position:top;border-radius:8px;border:1.5px solid var(--gold);flex-shrink:0;}
 .cc-nm{font-size:.58rem;color:var(--gold);margin-bottom:3px;}
@@ -272,7 +278,7 @@ body{background:linear-gradient(160deg,#080810 0%,#0D0D1A 50%,#060610 100%);min-
       </div>
       <div class="field">
         <div class="field-label">生年月日</div>
-        <div class="field-why">星座・干支・数秘術の3つを自動で計算するために使います。サーバーへの送信や保存は一切行いません。</div>
+        <div class="field-why">星座・干支・数秘術・九星気学の4つを自動で計算するために使います。サーバーへの送信や保存は一切行いません。</div>
         <div class="date-wrap">
           <input class="inp" type="date" id="bd" max="2010-12-31" min="1920-01-01" onchange="onBdChange()" style="padding-right:34px;">
           <svg class="cal-icon" onclick="document.getElementById('bd').showPicker&&document.getElementById('bd').showPicker()" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -284,15 +290,17 @@ body{background:linear-gradient(160deg,#080810 0%,#0D0D1A 50%,#060610 100%);min-
         <div class="calc-preview" id="calcPreview">
           <div class="calc-title">✦ 自動計算された情報</div>
           <div class="calc-row">
-            <div class="calc-tag">星座：<span id="pZodiac">—</span></div>
-            <div class="calc-tag">干支：<span id="pEto">—</span></div>
-            <div class="calc-tag">数秘術：<span id="pNum">—</span></div>
+            <div class="calc-tag"><div class="calc-lbl">星座</div><span id="pZodiac">—</span></div>
+            <div class="calc-tag"><div class="calc-lbl">干支</div><span id="pEto">—</span></div>
+            <div class="calc-tag"><div class="calc-lbl">数秘術</div><span id="pNum">—</span></div>
+            <div class="calc-tag"><div class="calc-lbl">九星気学</div><span id="pKyusei">—</span></div>
           </div>
+          <div class="calc-note" id="pKyuseiNote"></div>
         </div>
       </div>
       <div class="field">
         <div class="field-label">血液型</div>
-        <div class="field-why">性格傾向の分析に使います。わからない場合はスキップできます。</div>
+        <div class="field-why">※血液型を知らない方が増えているため、診断の点数には使わず、アドバイスだけに使う形にしました。選ぶと結果画面にあなた向けのアドバイスが出ます。わからなければ選ばなくても、診断は同じようにできます。</div>
         <select class="inp" id="bt">
           <option value="">選択しない（スキップ可）</option>
           <option value="A">A型</option>
@@ -341,6 +349,7 @@ body{background:linear-gradient(160deg,#080810 0%,#0D0D1A 50%,#060610 100%);min-
         <div class="trc-personality" id="rPersonality"></div>
         <div class="sw-grid" id="rSw"></div>
         <div class="gag-box"><div class="gag-lbl">✦ ウィークポイント</div><div id="rGag"></div></div>
+        <div class="blood-box" id="bloodAdvice" style="display:none"><div class="blood-lbl" id="bloodAdviceLbl"></div><div id="bloodAdviceTx"></div></div>
         <div class="cc-panel">
           <img class="cc-sd" id="rCcImg" src="" alt="">
           <div><div class="cc-nm" id="rCcNm"></div><div class="cc-tx" id="rCcTx"></div></div>
@@ -475,7 +484,13 @@ var ATTR_TYPES={'火':[1,6,11],'水':[2,10],'風':[3,8],'大地':[4,7,11],'闇�
 var DOW_BONUS={0:{attr:'星',label:'神秘と宇宙の力が満ちる日曜'},1:{attr:'大地',label:'地の力で土台が固まる月曜'},2:{attr:'火',label:'炎の意志が燃え上がる火曜'},3:{attr:'水',label:'水の流れが縁を運ぶ水曜'},4:{attr:'大地',label:'大地の生命力が成長を促す木曜'},5:{attr:'光',label:'光の祝福が降り注ぐ金曜'},6:{attr:'風',label:'自由な風が新展開を運ぶ土曜'}};
 
 var ZM={'牡羊座':1,'牡牛座':4,'双子座':8,'蟹座':2,'獅子座':6,'乙女座':3,'天秤座':9,'蠍座':5,'射手座':8,'山羊座':7,'水瓶座':12,'魚座':2};
-var BM={A:[3,7,10],B:[1,8,11],O:[6,4,9],AB:[2,5,12]};
+// 九星気学：本命星(1〜9) → 12タイプ。五行と象意で対応づけ。一白・六白・九紫は2タイプに票を入れる（全12タイプをカバー）
+var KM={1:[2,5],2:[4],3:[3],4:[8],5:[11],6:[10,12],7:[9],8:[7],9:[1,6]};
+var KY_NAMES={1:'一白水星',2:'二黒土星',3:'三碧木星',4:'四緑木星',5:'五黄土星',6:'六白金星',7:'七赤金星',8:'八白土星',9:'九紫火星'};
+// 立春の日（2月の日にち）1920〜2010年。太陽黄経315°の瞬間の日本時間の日付
+var RISSHUN='5445544554455445544554455445544554445444544454445444544454445444544444444444444444444444444';
+// 血液型アドバイス（タイプ診断の点数には使わない）
+var BLOOD_ADVICE={A:'A型の人は、今日やることを3つだけ書き出すと良いですよ。完璧を目指さず、小さく終わらせるほど運気が整います。',B:'B型の人は、ひらめいたことをすぐメモすると良いですよ。思いつきを形にする前に、ひと晩寝かせると運気が安定します。',O:'O型の人は、身近な人にひとこと感謝を伝えると良いですよ。あなたのあたたかさが、巡り巡って運を連れてきます。',AB:'AB型の人は、ひとりの時間をつくって気持ちを整えると良いですよ。好きな音楽や短い散歩が、運気の切り替えスイッチになります。'};
 var NM={1:1,2:2,3:9,4:4,5:8,6:6,7:12,8:7,9:5,11:3,22:10,33:11};
 var EM={子:12,丑:4,寅:1,卯:9,辰:10,巳:5,午:8,未:2,申:6,酉:3,戌:7,亥:11};
 
@@ -533,6 +548,16 @@ function getFortune(tid,th){var p=FP[th];return p[(tid+th)%p.length](TYPES[tid])
 function getLucky2(tid,th){return LUCKY[(tid*3+th*7)%LUCKY.length];}
 
 function getZodiac(m,d){var starts=[[1,1,'山羊座'],[1,20,'水瓶座'],[2,19,'魚座'],[3,21,'牡羊座'],[4,20,'牡牛座'],[5,21,'双子座'],[6,22,'蟹座'],[7,23,'獅子座'],[8,23,'乙女座'],[9,23,'天秤座'],[10,24,'蠍座'],[11,23,'射手座'],[12,22,'山羊座']];var val=m*100+d;var result='山羊座';for(var i=0;i<starts.length;i++){if(val>=starts[i][0]*100+starts[i][1])result=starts[i][2];}return result;}
+function parseBd(bd){var p=bd.split('-');return{y:parseInt(p[0],10),m:parseInt(p[1],10),d:parseInt(p[2],10)};}
+function getRisshunDay(y){var i=y-1920;return(i>=0&&i<RISSHUN.length)?parseInt(RISSHUN.charAt(i),10):4;}
+function getKyusei(y,m,d){
+  var rd=getRisshunDay(y);
+  var adj=(m<2||(m===2&&d<rd))?y-1:y;
+  var s=adj,t;
+  while(s>9){t=0;while(s>0){t+=s%10;s=Math.floor(s/10);}s=t;}
+  var k=11-s;if(k>9)k-=9;
+  return{star:k,year:adj,onRisshun:(m===2&&d===rd)};
+}
 function getEto(y){return['申','酉','戌','亥','子','丑','寅','卯','辰','巳','午','未'][y%12];}
 function calcNum(s){var n=s.replace(/-/g,'').split('').reduce(function(a,c){return a+parseInt(c);},0);if([11,22,33].indexOf(n)>=0)return n;while(n>9){n=String(n).split('').reduce(function(a,c){return a+parseInt(c);},0);if([11,22,33].indexOf(n)>=0)return n;}return n;}
 
@@ -556,14 +581,18 @@ function selectNav(i){
 function onBdChange(){
   var bd=document.getElementById('bd').value;
   if(!bd){document.getElementById('calcPreview').classList.remove('show');return;}
-  var d=new Date(bd);
+  var pb=parseBd(bd);
+  var d=new Date(pb.y,pb.m-1,pb.d);
   var z=getZodiac(d.getMonth()+1,d.getDate());
   var e=getEto(d.getFullYear());
   var n=calcNum(bd);
+  var ky=getKyusei(pb.y,pb.m,pb.d);
   var nm=n===11?'マスター数11':n===22?'マスター数22':n===33?'マスター数33':'数秘'+n;
   document.getElementById('pZodiac').textContent=z;
   document.getElementById('pEto').textContent=e+'年';
   document.getElementById('pNum').textContent=nm;
+  document.getElementById('pKyusei').textContent=KY_NAMES[ky.star];
+  document.getElementById('pKyuseiNote').textContent=ky.year!==pb.y?'※立春前の生まれのため、九星気学は'+ky.year+'年として計算しています。':(ky.onRisshun?'※立春の日の生まれです。九星気学は生まれた時刻によって前後することがあります。':'');
   document.getElementById('calcPreview').classList.add('show');
 }
 
@@ -571,15 +600,17 @@ function runDiagnosis(){
   var bd=document.getElementById('bd').value;
   if(!bd){alert('生年月日を入力してください');return;}
   var bt=document.getElementById('bt').value;
-  var d=new Date(bd);
+  var pb=parseBd(bd);
+  var d=new Date(pb.y,pb.m-1,pb.d);
   var z=getZodiac(d.getMonth()+1,d.getDate());
   var e=getEto(d.getFullYear());
   var n=calcNum(bd);
-  var zt=ZM[z],bts=bt?BM[bt]||[]:[],nt=NM[n]||1,et=EM[e];
+  var ky=getKyusei(pb.y,pb.m,pb.d);
+  var zt=ZM[z],kts=KM[ky.star]||[],nt=NM[n]||1,et=EM[e];
   var sc={};
   for(var i=1;i<=12;i++)sc[i]=0;
   if(zt)sc[zt]+=25;
-  bts.forEach(function(t){sc[t]+=25;});
+  kts.forEach(function(t){sc[t]+=25;});
   if(nt)sc[nt]+=25;
   if(et)sc[et]+=25;
   var sorted=Object.entries(sc).sort(function(a,b){return b[1]-a[1]||parseInt(a[0])-parseInt(b[0]);});
@@ -590,11 +621,13 @@ function runDiagnosis(){
   document.getElementById('rEn').textContent=w.name;
   document.getElementById('rJp').textContent=w.jp;
   document.getElementById('rAttr').innerHTML=w.attr.split('・').map(function(a){return '<span class="attr-tag">'+a+'</span>';}).join('');
-  var bdata=[{lbl:'西洋星座',name:z,pts:sc[zt]||0},{lbl:'血液型',name:bt?bt+'型':'未入力',pts:bts.indexOf(wi)>=0?25:0},{lbl:'数秘術',name:'数秘'+n,pts:sc[nt]||0},{lbl:'干支',name:e+'年',pts:sc[et]||0}];
+  var bdata=[{lbl:'西洋星座',name:z,pts:sc[zt]||0},{lbl:'九星気学',name:KY_NAMES[ky.star],pts:kts.indexOf(wi)>=0?25:0},{lbl:'数秘術',name:'数秘'+n,pts:sc[nt]||0},{lbl:'干支',name:e+'年',pts:sc[et]||0}];
   document.getElementById('scoreBars').innerHTML=bdata.map(function(b){return '<div class="bar-row"><div class="bar-lbl">'+b.lbl+'</div><div class="bar-track"><div class="bar-fill" style="--w:'+b.pts*4+'%"></div></div><div class="bar-pt">'+b.pts+'pt</div></div>';}).join('');
   document.getElementById('rPersonality').textContent=w.personality;
   document.getElementById('rSw').innerHTML='<div class="sw-box"><div class="sw-lbl">✦ 強み</div><div class="sw-val">'+w.strength+'</div></div><div class="sw-box"><div class="sw-lbl">△ 弱み</div><div class="sw-val">'+w.weakness+'</div></div>';
   document.getElementById('rGag').textContent=w.gag;
+  var ba=document.getElementById('bloodAdvice');
+  if(bt&&BLOOD_ADVICE[bt]){document.getElementById('bloodAdviceLbl').textContent='✦ '+bt+'型のあなたへのアドバイス';document.getElementById('bloodAdviceTx').textContent=BLOOD_ADVICE[bt];ba.style.display='block';}else{ba.style.display='none';}
   document.getElementById('rCcImg').src=CAT_SD[catIdx];
   document.getElementById('rCcNm').textContent='✦ '+CATS[catIdx].name+' のコメント';
   document.getElementById('rCcTx').textContent=CAT_COMMENTS[catIdx][wi]||w.jp+'よ、星があなたを照らしている。';
@@ -607,6 +640,7 @@ function runDiagnosis(){
 function resetForm(){
   document.getElementById('bd').value='';
   document.getElementById('bt').value='';
+  document.getElementById('bloodAdvice').style.display='none';
   selG('M');
   document.getElementById('calcPreview').classList.remove('show');
   document.getElementById('resultSection').classList.remove('show');
@@ -693,7 +727,8 @@ function init(){
     +'<div class="attr-block"><div class="attr-block-lbl">★ 今日のラッキー属性</div><div class="attr-block-val" style="color:var(--gold)">'+la+'属性</div><div class="attr-block-sub">この属性のタイプに星の加護あり</div></div>'
     +'<div class="attr-sep"></div>'
     +'<div class="attr-block"><div class="attr-block-lbl">☽ 今日の曜日ボーナス</div><div class="attr-block-val" style="color:#88BBFF">'+dow.attr+'属性</div><div class="attr-block-sub">'+dow.label+'</div></div>'
-    +'</div>';
+    +'</div>'
+    +'<div class="bonus-note">※ラッキー属性・曜日ボーナスの加点は、日々のランキング専用です。タイプ診断の点数には使いません。</div>';
 
   // フッター猫
   var footer=document.getElementById('footerCats');
